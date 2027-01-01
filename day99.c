@@ -1,3 +1,4 @@
+// Q. Write a program to write and read a structure using a binary file.
 #include <stdio.h>
 struct book {
     int id;
