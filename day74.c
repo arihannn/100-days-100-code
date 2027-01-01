@@ -1,15 +1,15 @@
 #include <stdio.h>
-long long ext_gcd(long long a, long long b, long long *x, long long *y) {
-    if (b == 0) { *x = 1; *y = 0; return a; }
-    long long x1, y1;
-    long long g = ext_gcd(b, a % b, &x1, &y1);
-    *x = y1; *y = x1 - (a / b) * y1;
-    return g;
-}
 int main() {
-    long long a, b, x, y;
-    scanf("%lld %lld", &a, &b);
-    long long g = ext_gcd(a, b, &x, &y);
-    printf("gcd = %lld, x = %lld, y = %lld\n", g, x, y);
+    int n;
+    scanf("%d", &n);
+    for (int i = 0; i < n; i++) {
+        long long val = 1;
+        for (int s = 0; s < n - i - 1; s++) printf(" ");
+        for (int j = 0; j <= i; j++) {
+            printf("%lld ", val);
+            val = val * (i - j) / (j + 1);
+        }
+        printf("\n");
+    }
     return 0;
 }
