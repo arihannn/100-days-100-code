@@ -1,11 +1,14 @@
 #include <stdio.h>
 int main() {
-    char s[200];
-    fgets(s, sizeof(s), stdin);
-    for (int i = 0; s[i]; i++) {
-        if (s[i] >= 'a' && s[i] <= 'z') s[i] -= 32;
-        else if (s[i] >= 'A' && s[i] <= 'Z') s[i] += 32;
+    int n;
+    scanf("%d", &n);
+    int a[n];
+    for (int i = 0; i < n; i++) scanf("%d", &a[i]);
+    for (int i = 0; i < n - 1; i++) {
+        int min = i;
+        for (int j = i + 1; j < n; j++) if (a[j] < a[min]) min = j;
+        int t = a[i]; a[i] = a[min]; a[min] = t;
     }
-    printf("%s", s);
+    for (int i = 0; i < n; i++) printf("%d ", a[i]);
     return 0;
 }
