@@ -1,10 +1,11 @@
 #include<stdio.h>
+struct flags {
+    unsigned int read : 1;
+    unsigned int write : 1;
+    unsigned int level : 3;
+};
 int main() {
-    
-    int a,b,c;
-    printf("Enter the value of a and b");
-    scanf("%d%d",&a,&b);
-    c=a+b;
-    printf("The sum of a and b is %d",c);
+    struct flags f = {1, 0, 5};
+    printf("read=%u write=%u level=%u\n", f.read, f.write, f.level);
     return 0;
 }
