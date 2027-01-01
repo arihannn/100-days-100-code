@@ -2,15 +2,19 @@
 #include <stdlib.h>
 typedef struct Node { int data; struct Node *next; } Node;
 int main() {
-    Node *a = malloc(sizeof(Node)), *b = malloc(sizeof(Node)), *c = malloc(sizeof(Node));
-    a->data = 1; b->data = 2; c->data = 3;
-    a->next = b; b->next = c; c->next = b; // cycle at b
-    Node *slow = a, *fast = a;
-    int cycle = 0;
-    while (fast && fast->next) {
-        slow = slow->next; fast = fast->next->next;
-        if (slow == fast) { cycle = 1; break; }
+    Node *last = NULL;
+    int n;
+    scanf("%d", &n);
+    for (int i = 0; i < n; i++) {
+        Node *p = malloc(sizeof(Node));
+        scanf("%d", &p->data);
+        if (!last) p->next = p;
+        else { p->next = last->next; last->next = p; }
+        last = p;
     }
-    printf(cycle ? "Cycle detected\n" : "No cycle\n");
+    if (last) {
+        Node *p = last->next;
+        do { printf("%d ", p->data); p = p->next; } while (p != last->next);
+    }
     return 0;
 }
