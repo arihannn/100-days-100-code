@@ -1,4 +1,4 @@
-Work with Integer Data Type
+// Work with Integer Data Type
 
 #include <stdio.h>
 
