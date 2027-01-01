@@ -1,3 +1,4 @@
+// Q. Write a program to print an array in reverse using pointers.
 #include <stdio.h>
 int main() {
     int n;
