@@ -1,3 +1,4 @@
+// Q. Write a program to append a line to a file and display the file.
 #include <stdio.h>
 int main() {
     char line[200];
