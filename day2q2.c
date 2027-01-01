@@ -1,4 +1,4 @@
-Work with Double Data Type
+// Work with Double Data Type
 
 #include <stdio.h>
 
