@@ -1,3 +1,4 @@
+// Q. Write a program to check for a working day or weekend using enum.
 #include <stdio.h>
 enum day { MON = 1, TUE, WED, THU, FRI, SAT, SUN };
 int main() {
