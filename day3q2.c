@@ -1,5 +1,5 @@
-Celsius to Fahrenheit
-Formula: Fahrenheit = (Celsius × 9/5) + 32
+// Celsius to Fahrenheit
+// Formula: Fahrenheit = (Celsius × 9/5) + 32
 
 #include <stdio.h>
 
