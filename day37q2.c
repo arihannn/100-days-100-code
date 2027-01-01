@@ -1,3 +1,4 @@
+// Q. Write a program to find the second largest element in an array.
 #include <stdio.h>
 #include <limits.h>
 int main() {
