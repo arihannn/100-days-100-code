@@ -1,3 +1,4 @@
+// Q. Write a program to manage simple bank accounts.
 #include <stdio.h>
 #define MAX 100
 struct account {
