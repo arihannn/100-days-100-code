@@ -1,3 +1,4 @@
+// Q. Write a program to sort an array using quick sort.
 #include <stdio.h>
 void swap(int *a, int *b) { int t = *a; *a = *b; *b = t; }
 void quick_sort(int a[], int l, int r) {
