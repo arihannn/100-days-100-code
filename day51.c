@@ -1,15 +1,15 @@
 #include <stdio.h>
-int len(const char *s) { int n = 0; while (s[n]) n++; return n; }
 int main() {
-    char a[100], b[100];
-    scanf("%99s %99s", a, b);
-    int n = len(a);
-    if (n != len(b) || n == 0) { printf("Not rotation\n"); return 0; }
-    for (int shift = 0; shift < n; shift++) {
-        int ok = 1;
-        for (int i = 0; i < n; i++) if (a[(i + shift) % n] != b[i]) { ok = 0; break; }
-        if (ok) { printf("Rotation\n"); return 0; }
+    int n;
+    scanf("%d", &n);
+    int a[n];
+    for (int i = 0; i < n; i++) scanf("%d", &a[i]);
+    for (int i = 0; i < n - 1; i++) {
+        int swapped = 0;
+        for (int j = 0; j < n - 1 - i; j++)
+            if (a[j] > a[j + 1]) { int t = a[j]; a[j] = a[j + 1]; a[j + 1] = t; swapped = 1; }
+        if (!swapped) break;
     }
-    printf("Not rotation\n");
+    for (int i = 0; i < n; i++) printf("%d ", a[i]);
     return 0;
 }
