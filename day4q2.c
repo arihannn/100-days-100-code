@@ -1,4 +1,4 @@
-Sum of First n Natural Numbers
+// Sum of First n Natural Numbers
 
 #include <stdio.h>
 
