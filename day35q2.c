@@ -12,3 +12,4 @@ int main() {
     for (int x = 0; x < n + m; x++) printf("%d ", c[x]);
     return 0;
 }
+
