@@ -1,3 +1,4 @@
+// Q. Write a program to sort an array using heap sort.
 #include <stdio.h>
 void heapify(int a[], int n, int i) {
     int big = i, l = 2 * i + 1, r = 2 * i + 2;
