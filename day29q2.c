@@ -1,13 +1,13 @@
 #include <stdio.h>
-#include <stdlib.h>
 int main() {
-    int cap = 2, n = 0, x;
-    int *arr = malloc(cap * sizeof(int));
-    while (scanf("%d", &x) == 1 && x != -1) {
-        if (n == cap) { cap *= 2; arr = realloc(arr, cap * sizeof(int)); }
-        arr[n++] = x;
-    }
-    for (int i = 0; i < n; i++) printf("%d ", arr[i]);
-    free(arr);
+    int n, pos, val;
+    scanf("%d", &n);
+    int a[n + 1];
+    for (int i = 0; i < n; i++) scanf("%d", &a[i]);
+    scanf("%d %d", &pos, &val);
+    if (pos < 0 || pos > n) { printf("Invalid position\n"); return 0; }
+    for (int i = n; i > pos; i--) a[i] = a[i - 1];
+    a[pos] = val;
+    for (int i = 0; i <= n; i++) printf("%d ", a[i]);
     return 0;
 }
