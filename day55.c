@@ -1,14 +1,14 @@
 #include <stdio.h>
-#include <ctype.h>
 int main() {
-    char s[200];
-    int sum = 0, curr = 0;
-    scanf("%199s", s);
-    for (int i = 0; s[i]; i++) {
-        if (isdigit((unsigned char)s[i])) curr = curr * 10 + (s[i] - '0');
-        else { sum += curr; curr = 0; }
+    int n;
+    scanf("%d", &n);
+    int a[n];
+    for (int i = 0; i < n; i++) scanf("%d", &a[i]);
+    for (int i = 1; i < n; i++) {
+        int key = a[i], j = i - 1;
+        while (j >= 0 && a[j] > key) { a[j + 1] = a[j]; j--; }
+        a[j + 1] = key;
     }
-    sum += curr;
-    printf("Sum = %d\n", sum);
+    for (int i = 0; i < n; i++) printf("%d ", a[i]);
     return 0;
 }
