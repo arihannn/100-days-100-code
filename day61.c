@@ -1,16 +1,24 @@
 #include <stdio.h>
-long long fast_pow(long long base, long long exp) {
-    long long res = 1;
-    while (exp > 0) {
-        if (exp & 1) res *= base;
-        base *= base;
-        exp >>= 1;
+int value(char c) {
+    switch (c) {
+        case 'I': return 1;
+        case 'V': return 5;
+        case 'X': return 10;
+        case 'L': return 50;
+        case 'C': return 100;
+        case 'D': return 500;
+        case 'M': return 1000;
+        default: return 0;
     }
-    return res;
 }
 int main() {
-    long long b, e;
-    scanf("%lld %lld", &b, &e);
-    printf("%lld\n", fast_pow(b, e));
+    char s[20];
+    int total = 0;
+    scanf("%19s", s);
+    for (int i = 0; s[i]; i++) {
+        if (value(s[i]) < value(s[i + 1])) total -= value(s[i]);
+        else total += value(s[i]);
+    }
+    printf("Value = %d\n", total);
     return 0;
 }
