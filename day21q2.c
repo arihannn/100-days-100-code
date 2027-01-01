@@ -4,11 +4,11 @@ int main() {
     scanf("%d", &n);
     int a[n];
     for (int i = 0; i < n; i++) scanf("%d", &a[i]);
-    int max_so_far = a[0], curr = a[0];
+    int min = a[0], max = a[0];
     for (int i = 1; i < n; i++) {
-        curr = (a[i] > curr + a[i]) ? a[i] : curr + a[i];
-        if (curr > max_so_far) max_so_far = curr;
+        if (a[i] < min) min = a[i];
+        if (a[i] > max) max = a[i];
     }
-    printf("Max subarray sum = %d\n", max_so_far);
+    printf("Min = %d, Max = %d\n", min, max);
     return 0;
 }
